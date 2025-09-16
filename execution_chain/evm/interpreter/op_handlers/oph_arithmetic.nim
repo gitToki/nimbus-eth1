@@ -91,6 +91,8 @@ proc smodOp(cpt: VmCpt): EvmResultVoid =
       extractSign(lhs, sign)
       top = lhs mod rhs
       setSign(top, sign)
+    else:
+      top = zero(UInt256)
 
   cpt.stack.binaryWithTop(smod256)
 
